@@ -1,0 +1,495 @@
+/* ===== MODERN WORKOUT CSS – WITH DARK MODE SUPPORT ===== */
+/* Automatically adapts to system dark mode + manual .dark-mode class */
+
+/* ------------------------------
+   GLOBAL STYLES & CSS VARIABLES
+------------------------------ */
+:root {
+    /* Light mode (default) */
+    --bg-gradient-start: #f7fafc;
+    --bg-gradient-end: #eef2f5;
+    --card-bg: #ffffff;
+    --card-border: rgba(255, 255, 255, 0.4);
+    --text-primary: #1a2c3e;
+    --text-secondary: #5e6e7c;
+    --heading-gradient: linear-gradient(135deg, #1f3b4c, #2b5c6f, #3a7b8c);
+    --dayofweek-gradient: linear-gradient(145deg, #c44536, #a63426);
+    --dayofweek-underline: #f4a261;
+    --h2-bg: #fef7e0;
+    --h2-border: #f0e2ce;
+    --h2-text: #3b2e24;
+    --work-bg: #f9fbfd;
+    --work-border: #e9edf2;
+    --equip-muscle-bg: #eef3f0;
+    --equip-muscle-text: #2d5a3b;
+    --notes-bg: #fffaf3;
+    --notes-border: #f4a261;
+    --notes-text: #6a4e2e;
+    --list-item-bg: #ffffff;
+    --list-item-border: #eef2f0;
+    --list-item-hover-border: #cbdfe8;
+    --list-item-shadow: rgba(0, 0, 0, 0.04);
+    --list-item-text: #1f3b44;
+    --rest-item-bg: #fff4e6;
+    --rest-item-border: #f4a261;
+    --rest-item-text: #b45f2b;
+    --rest-item-strong: #c9510c;
+    --last-item-bg: #fffbf5;
+    --last-item-border: #ecd9c6;
+    --icon-default: "⚡";
+    --icon-rest: "🕊️";
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-gradient-start: #121826;
+        --bg-gradient-end: #1a1f2c;
+        --card-bg: #1e293b;
+        --card-border: rgba(255, 255, 255, 0.08);
+        --text-primary: #e2e8f0;
+        --text-secondary: #94a3b8;
+        --heading-gradient: linear-gradient(135deg, #5b9bb5, #3b7b8f, #2c5f70);
+        --dayofweek-gradient: linear-gradient(145deg, #e07a5f, #c45d44);
+        --dayofweek-underline: #f4a261;
+        --h2-bg: #2d3a4b;
+        --h2-border: #3b4a5e;
+        --h2-text: #fdebd0;
+        --work-bg: #111827;
+        --work-border: #2d3a4b;
+        --equip-muscle-bg: #2d3a4b;
+        --equip-muscle-text: #b9e0c5;
+        --notes-bg: #2a2f3f;
+        --notes-border: #e07a5f;
+        --notes-text: #f0cfb0;
+        --list-item-bg: #1e293b;
+        --list-item-border: #334155;
+        --list-item-hover-border: #5b8c9e;
+        --list-item-shadow: rgba(0, 0, 0, 0.2);
+        --list-item-text: #cbd5e1;
+        --rest-item-bg: #2d2a2a;
+        --rest-item-border: #e07a5f;
+        --rest-item-text: #f5c2a1;
+        --rest-item-strong: #f4a261;
+        --last-item-bg: #2a2a2a;
+        --last-item-border: #5e4b3a;
+        --icon-default: "⚡";
+        --icon-rest: "🕊️";
+    }
+}
+
+/* Optional manual dark mode class (add .dark-mode to body to override system) */
+body.dark-mode {
+    --bg-gradient-start: #121826;
+    --bg-gradient-end: #1a1f2c;
+    --card-bg: #1e293b;
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --heading-gradient: linear-gradient(135deg, #5b9bb5, #3b7b8f, #2c5f70);
+    --dayofweek-gradient: linear-gradient(145deg, #e07a5f, #c45d44);
+    --dayofweek-underline: #f4a261;
+    --h2-bg: #2d3a4b;
+    --h2-border: #3b4a5e;
+    --h2-text: #fdebd0;
+    --work-bg: #111827;
+    --work-border: #2d3a4b;
+    --equip-muscle-bg: #2d3a4b;
+    --equip-muscle-text: #b9e0c5;
+    --notes-bg: #2a2f3f;
+    --notes-border: #e07a5f;
+    --notes-text: #f0cfb0;
+    --list-item-bg: #1e293b;
+    --list-item-border: #334155;
+    --list-item-hover-border: #5b8c9e;
+    --list-item-shadow: rgba(0, 0, 0, 0.2);
+    --list-item-text: #cbd5e1;
+    --rest-item-bg: #2d2a2a;
+    --rest-item-border: #e07a5f;
+    --rest-item-text: #f5c2a1;
+    --rest-item-strong: #f4a261;
+    --last-item-bg: #2a2a2a;
+    --last-item-border: #5e4b3a;
+}
+
+/* ------------------------------
+   RESET & BASE STYLES
+------------------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(145deg, var(--bg-gradient-start), var(--bg-gradient-end));
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    color: var(--text-primary);
+    padding: 2rem 1rem;
+    min-height: 100vh;
+    transition: background 0.3s, color 0.2s;
+}
+
+/* Center container */
+h1,
+#workout {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ------------------------------
+   HEADER
+------------------------------ */
+h1 {
+    text-align: center;
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: var(--heading-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 1.2rem;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* ------------------------------
+   MAIN WORKOUT CARD
+------------------------------ */
+#workout {
+    background: var(--card-bg);
+    border-radius: 2rem;
+    box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--card-border);
+}
+
+#workout:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 50px -16px rgba(0, 0, 0, 0.35);
+}
+
+/* Card inner spacing */
+#workout h2,
+#workout h3,
+#workout-details {
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+/* Today heading */
+#workout h2 {
+    background: var(--h2-bg);
+    padding-top: 1.5rem;
+    padding-bottom: 1rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--h2-text);
+    border-bottom: 1px solid var(--h2-border);
+    margin: 0;
+}
+
+#dayOfWeek {
+    font-weight: 800;
+    background: var(--dayofweek-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-decoration-color: var(--dayofweek-underline);
+    text-underline-offset: 8px;
+}
+
+/* "Workout of the day is:" */
+#workout>h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-top: 0.75rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.2px;
+}
+
+/* ------------------------------
+   WORKOUT DETAILS (dynamic content)
+------------------------------ */
+#workout-details {
+    padding-bottom: 2rem;
+}
+
+/* Title and duration block */
+#workout-details .title {
+    margin: 0.75rem 0 1rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--work-border);
+}
+
+#workout-details .title h3 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #1e4a62;
+    padding-left: 0;
+    margin: 0.25rem 0 0.25rem 0;
+    background: none;
+    display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+    #workout-details .title h3 {
+        color: #7ab3c5;
+    }
+}
+
+body.dark-mode #workout-details .title h3 {
+    color: #7ab3c5;
+}
+
+#workout-details .title p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    background: var(--work-bg);
+    display: inline-block;
+    padding: 0.25rem 1rem;
+    border-radius: 30px;
+    margin-top: 0.3rem;
+}
+
+/* 3‑column layout for equipment, muscles, notes */
+.work {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1rem 0 1.5rem 0;
+    background: var(--work-bg);
+    border-radius: 1.5rem;
+    padding: 1.2rem 1.2rem;
+}
+
+.equipment,
+.muscles,
+.notes {
+    flex: 1;
+    min-width: 160px;
+    background: var(--card-bg);
+    border-radius: 1.2rem;
+    padding: 0.8rem 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--work-border);
+}
+
+.equipment h3,
+.muscles h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2c6e4f;
+    margin: 0 0 0.6rem 0;
+    padding: 0;
+    background: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+@media (prefers-color-scheme: dark) {
+
+    .equipment h3,
+    .muscles h3 {
+        color: #7fba9a;
+    }
+}
+
+body.dark-mode .equipment h3,
+body.dark-mode .muscles h3 {
+    color: #7fba9a;
+}
+
+.equipment h3::before {
+    content: "🎒";
+    font-size: 1.1rem;
+}
+
+.muscles h3::before {
+    content: "💪";
+    font-size: 1.1rem;
+}
+
+.equipment ul,
+.muscles ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.equipment li,
+.muscles li {
+    background: var(--equip-muscle-bg);
+    padding: 0.2rem 0.8rem;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--equip-muscle-text);
+}
+
+.notes {
+    background: var(--notes-bg);
+    border-left: 4px solid var(--notes-border);
+}
+
+.notes p {
+    font-size: 0.9rem;
+    color: var(--notes-text);
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* ------------------------------
+   WORKOUT ITEMS LIST (with rest-item support)
+------------------------------ */
+#workout-details>ul {
+    list-style: none;
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+#workout-details>ul li {
+    background: var(--list-item-bg);
+    padding: 0.85rem 1rem 0.85rem 2.3rem;
+    border-radius: 1.2rem;
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: var(--list-item-text);
+    box-shadow: 0 1px 2px var(--list-item-shadow);
+    transition: all 0.2s;
+    border: 1px solid var(--list-item-border);
+    position: relative;
+}
+
+#workout-details>ul li:hover {
+    background: var(--list-item-bg);
+    border-color: var(--list-item-hover-border);
+    transform: translateX(4px);
+    box-shadow: 0 6px 12px -8px rgba(0, 0, 0, 0.2);
+}
+
+/* Default icon */
+#workout-details>ul li::before {
+    content: var(--icon-default);
+    position: absolute;
+    left: 0.7rem;
+    top: 0.85rem;
+    font-size: 1rem;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.1));
+}
+
+/* ========== REST ITEM STYLING (applied via JS class) ========== */
+#workout-details>ul li.rest-item {
+    background: var(--rest-item-bg);
+    border-left: 5px solid var(--rest-item-border);
+    color: var(--rest-item-text);
+    padding-left: 2rem;
+}
+
+#workout-details>ul li.rest-item::before {
+    content: var(--icon-rest) !important;
+    left: 0.6rem;
+    top: 0.85rem;
+}
+
+#workout-details>ul li.rest-item strong,
+#workout-details>ul li.rest-item b {
+    color: var(--rest-item-strong);
+}
+
+/* special rounding for last item */
+#workout-details>ul li:last-child {
+    border-bottom: 2px dotted var(--last-item-border);
+    background: var(--last-item-bg);
+}
+
+/* ------------------------------
+   RESPONSIVE DESIGN
+------------------------------ */
+@media (max-width: 780px) {
+    body {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    #workout h2 {
+        font-size: 1.3rem;
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+    }
+
+    #workout>h3 {
+        padding-left: 1.2rem;
+    }
+
+    #workout-details {
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+    }
+
+    .work {
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1rem;
+    }
+
+    .equipment,
+    .muscles,
+    .notes {
+        min-width: auto;
+    }
+
+    #workout-details .title h3 {
+        font-size: 1.5rem;
+    }
+
+    #workout-details>ul li {
+        font-size: 0.88rem;
+        padding: 0.7rem 0.7rem 0.7rem 2rem;
+    }
+
+    #workout-details>ul li::before {
+        font-size: 0.9rem;
+        left: 0.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #workout-details>ul li {
+        padding-left: 1.8rem;
+    }
+
+    .equipment li,
+    .muscles li {
+        font-size: 0.75rem;
+    }
+}
+
+/* ------------------------------
+   FALLBACK & UTILITY
+------------------------------ */
+#workout-details:empty {
+    display: none;
+}
+
+#workout-details:only-child:not(:has(ul)) {
+    text-align: center;
+    padding: 2rem;
+    background: var(--notes-bg);
+    border-radius: 1.5rem;
+    color: var(--rest-item-text);
+    font-weight: 500;
+}
